@@ -1,5 +1,4 @@
 check:
    script:
-      - pwd
-      - ls -la
-    
+      - echo "Check is running"
+      - echo "Moulaye fist pipeline"

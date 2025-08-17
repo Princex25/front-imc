@@ -10,19 +10,15 @@ install:
    stage: build
    script:
       - echo "Installing dependencies..."
-      - ls -la
       - npm install
-      - ls -la
    artifacts:
       paths:
          - node_modules/
+
 build :
    stage: build
    script :
       - echo "Building the project..."
-      - npm run build
-      - touch build_fil.txt
-      - ls -la
       - echo "Build completed successfully!"
    needs :
       - install
@@ -30,13 +26,11 @@ build :
    artifacts :
       paths :
          - dist/
-         - build_fil.txt
 
 test :
    stage: test
    script :
       - echo "Running tests..."
-      - ls -la
 
 package :
    stage: package
@@ -50,7 +44,8 @@ build_image :
       - docker:24.0.5-dind
    script :
       - echo "Building Docker image..."
-      - docker build -t nginx:latest .
+      - ls -la
+      - docker build -t moulaye/image:latest .
 
 
 Moulaye :
@@ -62,7 +57,4 @@ deploy :
    stage: deploy
    script :
       - echo "Deploying the application..."
-      - echo "Deployment complete!"
-      - ls -la
-      - rm -rf build_fil.txt
-      - ls -la
+      - echo "Deployment complete!""

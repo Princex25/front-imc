@@ -1,5 +1,8 @@
 image: node:22
-
+variables:
+   PROJECT_NAME: "front-imc"
+   PROJECT_GROUP: "moulaye"
+   PROJECT_VERSION: latest
 stages :
    - build
    - test
@@ -40,13 +43,13 @@ package :
 
 build_image :
    stage: package
-   image: docker:latest
+   image: docker:PROJECT_VERSION
    services:
       - docker:24.0.5-dind
    script :
       - echo "Building Docker image..."
       - ls -la
-      - docker build -t moulaye/image:latest .
+      - docker build -t $PROJECT_NAME/$PROJECT_NAME:PROJECT_VERSION .
    after_script:
       - docker images
 

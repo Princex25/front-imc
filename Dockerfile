@@ -1,2 +1,2 @@
 FROM nginx:latest
-COPY dest /home/moulaye/nginx/html
+COPY dist /usr/share/nginx/html 

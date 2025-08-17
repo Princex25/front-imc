@@ -7,7 +7,7 @@ stages :
    - Moulaye
    - deploy
 install:
-   satge: build
+   stage: build
    script:
       - echo "Installing dependencies..."
       - ls -la

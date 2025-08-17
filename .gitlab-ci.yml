@@ -13,11 +13,18 @@ build :
       - echo "Building the project..."
       - npm install
       - npm run build
+      - touch build_fil.txt
+
+   artifacts :
+      paths :
+         - dist/
+         - build_fil.txt
 
 test :
    stage: test
    script :
       - echo "Running tests..."
+      - ls -la
 
 package :
    stage: package
@@ -35,7 +42,10 @@ Moulaye :
       - echo "Did you see that hhh "
 
 deploy :
-   satge: deploy
+   stage: deploy
    script :
-      -echo "Deploying the application..."
+      - echo "Deploying the application..."
       - echo "Deployment complete!"
+      - ls -la
+      - rm -rf build_fil.txt
+      - ls -la

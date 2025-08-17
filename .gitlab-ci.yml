@@ -18,6 +18,10 @@ install:
       paths:
          - node_modules/
 
+Debug:
+   stage: .pre
+   script:
+      - env
 build :
    stage: build
    script :
@@ -49,7 +53,10 @@ build_image :
    script :
       - echo "Building Docker image..."
       - ls -la
-      - docker build -t $PROJECT_NAME/$PROJECT_NAME:$PROJECT_VERSION .
+      - docker build -t $REGISTRY_USERNAME/$PROJECT_NAME:$PROJECT_VERSION .
+   brfore_script:
+      - docker login -u $REGISTRY_USERNAME -p $REGISTRY_PASSWORD
+      - docker push $REGISTRY_USERNAME/$PROJECT_NAME:$PROJECT_VERSION
    after_script:
       - docker images
 

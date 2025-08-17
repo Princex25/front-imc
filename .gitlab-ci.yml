@@ -35,3 +35,4 @@ clean :
    script :
        - echo "Cleaning up the project"
        - rm -f testfile.txt
+       - ls

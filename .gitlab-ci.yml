@@ -1,4 +1,19 @@
-check:
+test:
    script:
-      - echo "Check is running"
-      - echo "Moulaye fist pipeline"
+      - echo "Running tests"
+
+build :
+   script:
+      - echo "Runnning build"
+
+package :
+   script:
+      -echo "Running package"
+
+build image :
+   script:
+      -echo "building image"
+
+deploy :
+   script:
+      - echo "Deploying application"

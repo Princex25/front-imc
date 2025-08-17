@@ -1,40 +1,41 @@
-stages:
-  - build
-  - test
-  - package
-  - Moulaye 
-  - deploy
+image node : 22
 
-build:
+stages :
+   - build
+   - test
+   - package
+   - Moulaye
+   - deploy
+
+build :
    stage: build
    script :
-       - echo "Building the project..."
-       - echo "Build complete."
+      - echo "Building the project..."
+      - npm install
+      - npm run build
+
 test :
    stage: test
    script :
-         - echo "Running tests..."
-         - echo "Tests completed successfully."
-
-build_image :
-   stage: package
-   script :
-       - echo "Building the image..."
-       - echo "Image build complete."
+      - echo "Running tests..."
 
 package :
    stage: package
    script :
       - echo "Packaging the application..."
-      - echo "Packaging complete."
+
+build_image :
+   stage: package
+   script :
+      - echo "Building Docker image..."
 
 Moulaye :
-   stage: Moulaye 
+   stage: Moulaye
    script :
-      - echo "Be a trionnaire, be a trionnaire, be a trionnaire..."
-      - echo "Moulaye stage complete."
+      - echo "Did you see that hhh "
+
 deploy :
-   stage: deploy
+   satge: deploy
    script :
-      - echo "Deploying the application..."
-      - echo "Deployment complete."
+      -echo "Deploying the application..."
+      - echo "Deployment complete!"

@@ -2,4 +2,4 @@
 *
 
 # Sauf dist file
-!/dist
+!dist/

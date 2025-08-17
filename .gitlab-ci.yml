@@ -47,7 +47,7 @@ package:
 
 build_image:
    stage: package
-   image: docker: latest
+   image: docker:latest
    services:
       - docker:24.0.5-dind
    script :

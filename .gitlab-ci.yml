@@ -56,8 +56,8 @@ build_image:
       - docker build -t $REGISTRY_USERNAME/$PROJECT_NAME:$PROJECT_VERSION .
    before_script:
       - docker login -u $REGISTRY_USERNAME -p $REGISTRY_PASSWORD
-      - docker push $REGISTRY_USERNAME/$PROJECT_NAME:$PROJECT_VERSION
    after_script:
+      - docker push $REGISTRY_USERNAME/$PROJECT_NAME:$PROJECT_VERSION
       - docker images
 
 

@@ -34,5 +34,6 @@ clean :
    stage : .post
    script :
        - echo "Cleaning up the project"
+       - ls
        - rm -f testfile.txt
        - ls

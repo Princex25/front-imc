@@ -1,39 +1,40 @@
-check :
-   stage : .pre
-   script :
-       - echo "Running the pre-checks"
-       - pwd
-
-test :
-   stage : test
-   script :
-       - echo "Running tests"
-       - echo "Bonjour" > testfile.txt
+stage :
+  - build
+  - test
+  - package
+  - Moulaye 
+  - deploy
 
 build :
    stage : build
    script :
-      - echo "Building the project"
+       - echo "Building the project..."
+       - echo "Build complete."
+test :
+   stage : test
+   script :
+         - echo "Running tests..."
+         - echo "Tests completed successfully."
 
 build image :
-   stage : build
+   stage : package
    script :
-     - echo "Building image"
-     
-package :
-   stage : build
-   script :
-       - echo "Packaging the project"
+       - echo "Building the image..."
+       - echo "Image build complete."
 
-deploy :
-     stage : deploy
-     script :
-        - echo "Deploying the project"
-      
-clean :
-   stage : .post
+package :
+   stage : package
    script :
-       - echo "Cleaning up the project"
-       - ls
-       - rm -f testfile.txt
-       - ls
+      - echo "Packaging the application..."
+      - echo "Packaging complete."
+
+Moulaye :
+   stage : Moulaye 
+   script :
+      - echo "Be a trionnaire, be a trionnaire, be a trionnaire..."
+      - echo "Moulaye stage complete."
+deploy :
+   stage : deploy
+   script :
+      - echo "Deploying the application..."
+      - echo "Deployment complete."

@@ -49,7 +49,7 @@ build_image :
    script :
       - echo "Building Docker image..."
       - ls -la
-      - docker build -t $PROJECT_NAME/$PROJECT_NAME:PROJECT_VERSION .
+      - docker build -t $PROJECT_NAME/$PROJECT_NAME:$PROJECT_VERSION .
    after_script:
       - docker images
 

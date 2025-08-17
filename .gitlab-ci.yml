@@ -8,11 +8,11 @@ build :
 
 package :
    script:
-      -echo "Running package"
+      - echo "Running package"
 
 build image :
    script:
-      -echo "building image"
+      - echo "building image"
 
 deploy :
    script:

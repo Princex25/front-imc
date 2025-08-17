@@ -47,7 +47,7 @@ build_image :
       - echo "Building Docker image..."
       - ls -la
       - docker build -t moulaye/image:latest .
-   After_script :
+   after_script:
       - docker images
 
 

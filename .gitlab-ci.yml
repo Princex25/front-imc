@@ -45,10 +45,13 @@ package :
 
 build_image :
    stage: package
+   image: docker:latest
+   services:
+      - docker:24.0.5-dind
    script :
       - echo "Building Docker image..."
       - docker build -t nginx:latest .
-      
+
 
 Moulaye :
    stage: Moulaye

@@ -21,7 +21,7 @@ build image :
      - echo "Building image"
      
 package :
-   stage : package
+   stage : build
    script :
        - echo "Packaging the project"
 

@@ -1,19 +1,37 @@
-test:
-   script:
-      - echo "Running tests"
+check :
+   stage : .pre
+   script :
+       - echo "Running the pre-checks"
+       - pwd
+
+test :
+   stage : test
+   script :
+       - echo "Running tests"
+       - touch testfile.txt
 
 build :
-   script:
-      - echo "Runnning build"
-
-package :
-   script:
-      - echo "Running package"
+   stage : build
+   script :
+      - echo "Building the project"
 
 build image :
-   script:
-      - echo "building image"
+   stage : build
+   script :
+     - echo "Building image"
+     
+package :
+   stage : package
+   script :
+       - echo "Packaging the project"
 
 deploy :
-   script:
-      - echo "Deploying application"
+     stage : deploy
+     script :
+        - echo "Deploying the project"
+      
+clean :
+   stage : clean
+   script :
+       - echo "Cleaning up the project"
+       - rm -f testfile.txt

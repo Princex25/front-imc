@@ -1,0 +1,5 @@
+# Ingore tous
+*
+
+# Sauf dist file
+!/dist

@@ -31,7 +31,7 @@ deploy :
         - echo "Deploying the project"
       
 clean :
-   stage : clean
+   stage : .post
    script :
        - echo "Cleaning up the project"
        - rm -f testfile.txt

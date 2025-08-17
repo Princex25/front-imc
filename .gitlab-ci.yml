@@ -1,40 +1,40 @@
-stage :
+stages:
   - build
   - test
   - package
   - Moulaye 
   - deploy
 
-build :
-   stage : build
+build:
+   stage: build
    script :
        - echo "Building the project..."
        - echo "Build complete."
 test :
-   stage : test
+   stage: test
    script :
          - echo "Running tests..."
          - echo "Tests completed successfully."
 
-build image :
-   stage : package
+build_image :
+   stage: package
    script :
        - echo "Building the image..."
        - echo "Image build complete."
 
 package :
-   stage : package
+   stage: package
    script :
       - echo "Packaging the application..."
       - echo "Packaging complete."
 
 Moulaye :
-   stage : Moulaye 
+   stage: Moulaye 
    script :
       - echo "Be a trionnaire, be a trionnaire, be a trionnaire..."
       - echo "Moulaye stage complete."
 deploy :
-   stage : deploy
+   stage: deploy
    script :
       - echo "Deploying the application..."
       - echo "Deployment complete."

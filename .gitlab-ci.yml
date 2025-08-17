@@ -3,7 +3,7 @@ variables:
    PROJECT_NAME: "front-imc"
    PROJECT_GROUP: "moulaye"
    PROJECT_VERSION: latest
-stages :
+stages:
    - build
    - test
    - package
@@ -43,7 +43,7 @@ package :
 
 build_image :
    stage: package
-   image: docker:PROJECT_VERSION
+   image: docker:$PROJECT_VERSION
    services:
       - docker:24.0.5-dind
    script :

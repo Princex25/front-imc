@@ -58,4 +58,4 @@ deploy :
    stage: deploy
    script :
       - echo "Deploying the application..."
-      - echo "Deployment complete!""
+      - echo "Deployment complete!"

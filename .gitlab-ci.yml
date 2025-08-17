@@ -8,7 +8,7 @@ test :
    stage : test
    script :
        - echo "Running tests"
-       - touch testfile.txt
+       - echo "Bonjour" > testfile.txt
 
 build :
    stage : build

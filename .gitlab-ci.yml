@@ -6,14 +6,26 @@ stages :
    - package
    - Moulaye
    - deploy
-
+install:
+   satge: build
+   script:
+      - echo "Installing dependencies..."
+      - ls -la
+      - npm install
+      - ls -la
+   artifacts:
+      paths:
+         - node_modules/
 build :
    stage: build
    script :
       - echo "Building the project..."
-      - npm install
       - npm run build
       - touch build_fil.txt
+      - ls -la
+      - echo "Build completed successfully!"
+   needs :
+      - install
 
    artifacts :
       paths :

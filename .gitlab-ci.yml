@@ -47,6 +47,8 @@ build_image :
    stage: package
    script :
       - echo "Building Docker image..."
+      - docker build -t nginx:latest .
+      
 
 Moulaye :
    stage: Moulaye

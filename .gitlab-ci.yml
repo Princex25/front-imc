@@ -22,7 +22,7 @@ Debug:
    stage: .pre
    script:
       - env
-build :
+build:
    stage: build
    script :
       - echo "Building the project..."
@@ -35,26 +35,26 @@ build :
       paths :
          - dist/
 
-test :
+test:
    stage: test
    script :
       - echo "Running tests..."
 
-package :
+package:
    stage: package
    script :
       - echo "Packaging the application..."
 
-build_image :
+build_image:
    stage: package
-   image: docker:$PROJECT_VERSION
+   image: docker: latest
    services:
       - docker:24.0.5-dind
    script :
       - echo "Building Docker image..."
       - ls -la
       - docker build -t $REGISTRY_USERNAME/$PROJECT_NAME:$PROJECT_VERSION .
-   brfore_script:
+   before_script:
       - docker login -u $REGISTRY_USERNAME -p $REGISTRY_PASSWORD
       - docker push $REGISTRY_USERNAME/$PROJECT_NAME:$PROJECT_VERSION
    after_script:

@@ -1,5 +1,5 @@
 image: node:22
-varibales:
+variables:
   PROJECT_NAME: "front-imc"
   PROJECT_GROUP: "moulaye"
 
@@ -61,13 +61,13 @@ package:
     - image_build
 
 deploy:
-  satge: deploy
+  stage: deploy
   script:
     - echo "Start deploying"
     - echo "Deployment completed successfully!"
 
 finalize:
-  satge: .post
+  stage: .post
   script:
     - echo "Finalizing the pipeline"
     - echo "Pipeline completed successfully!"

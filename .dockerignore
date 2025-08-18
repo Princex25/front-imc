@@ -1,6 +1,5 @@
-# Ingore tous
+# All file included
 *
-
-# Sauf dist file
-!dist/
+# else ignore these files
 !Dockerfile
+!dist/

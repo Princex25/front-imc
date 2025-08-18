@@ -1,73 +1,73 @@
 image: node:22
-variables:
-   PROJECT_NAME: "front-imc"
-   PROJECT_GROUP: "moulaye"
-   PROJECT_VERSION: latest
+varibales:
+  PROJECT_NAME: "front-imc"
+  PROJECT_GROUP: "moulaye"
+
 stages:
-   - build
-   - test
-   - package
-   - Moulaye
-   - deploy
+  - .pre
+  - build
+  - test 
+  - package
+  - deploy
+  - .post
+
 install:
-   stage: build
-   script:
-      - echo "Installing dependencies..."
-      - npm install
-   artifacts:
-      paths:
-         - node_modules/
+  stage: build
+  script:
+    - echo "Start installing"
+    - npm install
+  artifacts:
+   paths:
+      - node_modules/
 
 Debug:
-   stage: .pre
-   script:
-      - env
+  stage: .pre
+  script:
+   - echo "Start debug"
+   - env
+
 build:
-   stage: build
-   script :
-      - echo "Building the project..."
-      - echo "Build completed successfully!"
-      - npm run build
-   needs :
-      - install
+  stage: build
+  script:
+    - echo "Start buiding"
+    - npm run build
+  needs:
+    - install
+  artifacts:
+    paths:
+      - dist/
 
-   artifacts :
-      paths :
-         - dist/
-
-test:
-   stage: test
-   script :
-      - echo "Running tests..."
+image_build:
+  stage: package
+  image: docker:latest
+  services:
+    - docker:20.10-dind
+  before_script:
+    - echo "Start building image"
+    - docker login -u $REGISTRY_USERNAME -p $REGISTRY_PASSWORD
+  script:
+    - echo "start building image"
+    - docker build -t $REGISTRY_USERNAME/$PROJECT_NAME:latest .
+  after_script:
+    - docker push $REGISTRY_USERNAME/$PROJECT_NAME:latest
+    - docker images
 
 package:
-   stage: package
-   script :
-      - echo "Packaging the application..."
+  stage: package
+  script:
+    - echo "Start packaging"
+    - echo "Packaging completed successfully!"
+  needs:
+    - image_build
 
-build_image:
-   stage: package
-   image: docker:latest
-   services:
-      - docker:24.0.5-dind
-   script :
-      - echo "Building Docker image..."
-      - ls -la
-      - docker build -t $REGISTRY_USERNAME/$PROJECT_NAME:$PROJECT_VERSION .
-   before_script:
-      - docker login -u $REGISTRY_USERNAME -p $REGISTRY_PASSWORD
-   after_script:
-      - docker push $REGISTRY_USERNAME/$PROJECT_NAME:$PROJECT_VERSION
-      - docker images
+deploy:
+  satge: deploy
+  script:
+    - echo "Start deploying"
+    - echo "Deployment completed successfully!"
 
-
-Moulaye :
-   stage: Moulaye
-   script :
-      - echo "Did you see that hhh "
-
-deploy :
-   stage: deploy
-   script :
-      - echo "Deploying the application..."
-      - echo "Deployment complete!"
+finalize:
+  satge: .post
+  script:
+    - echo "Finalizing the pipeline"
+    - echo "Pipeline completed successfully!"
